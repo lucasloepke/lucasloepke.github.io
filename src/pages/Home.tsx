@@ -153,33 +153,6 @@ export function Home() {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-24">
-        <Container>
-          <Reveal className="mb-12 flex items-center justify-between gap-4">
-            <SectionHeading>Featured Projects</SectionHeading>
-            <Link
-              to="/projects"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-accent-text transition-colors duration-150 hover:text-white"
-            >
-              View all <span className="link-arrow ml-1" aria-hidden>→</span>
-            </Link>
-          </Reveal>
-
-          <div className="space-y-20 sm:space-y-28">
-            {featuredSlugs.map((slug, index) => {
-              const project = projects.find((p) => p.slug === slug);
-              return project ? <ProjectFeature key={slug} project={project} flip={index % 2 === 1} /> : null;
-            })}
-          </div>
-
-          <Reveal className="mt-16 flex justify-center sm:mt-20">
-            <Link to="/projects" className="glass-button">
-              <span>See more projects</span>
-            </Link>
-          </Reveal>
-        </Container>
-      </section>
-
       <section className="py-16">
         <Container>
           <Reveal>
@@ -249,6 +222,33 @@ export function Home() {
               {education.date}
             </span>
           </p>
+        </Container>
+      </section>
+
+      <section className="py-16 sm:py-24">
+        <Container>
+          <Reveal className="mb-12 flex items-center justify-between gap-4">
+            <SectionHeading>Featured Projects</SectionHeading>
+            <Link
+              to="/projects"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-accent-text transition-colors duration-150 hover:text-white"
+            >
+              View all <span className="link-arrow ml-1" aria-hidden>→</span>
+            </Link>
+          </Reveal>
+
+          <div className="space-y-20 sm:space-y-28">
+            {featuredSlugs.map((slug, index) => {
+              const project = projects.find((p) => p.slug === slug);
+              return project ? <ProjectFeature key={slug} project={project} flip={index % 2 === 1} /> : null;
+            })}
+          </div>
+
+          <Reveal className="mt-16 flex justify-center sm:mt-20">
+            <Link to="/projects" className="glass-button">
+              <span>See more projects</span>
+            </Link>
+          </Reveal>
         </Container>
       </section>
 
