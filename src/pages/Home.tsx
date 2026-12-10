@@ -244,9 +244,12 @@ export function Home() {
             })}
           </div>
 
-          <Reveal className="mt-16 flex justify-center sm:mt-20">
-            <Link to="/projects" className="glass-button">
-              <span>See more projects</span>
+          <Reveal className="mt-12 flex justify-center sm:mt-16">
+            <Link
+              to="/projects"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-accent-text transition-colors duration-150 hover:text-white"
+            >
+              See more projects <span className="link-arrow ml-1" aria-hidden>→</span>
             </Link>
           </Reveal>
         </Container>
