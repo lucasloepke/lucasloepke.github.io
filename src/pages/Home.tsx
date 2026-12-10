@@ -171,6 +171,12 @@ export function Home() {
               return project ? <ProjectFeature key={slug} project={project} flip={index % 2 === 1} /> : null;
             })}
           </div>
+
+          <Reveal className="mt-16 flex justify-center sm:mt-20">
+            <Link to="/projects" className="glass-button">
+              <span>See more projects</span>
+            </Link>
+          </Reveal>
         </Container>
       </section>
 
