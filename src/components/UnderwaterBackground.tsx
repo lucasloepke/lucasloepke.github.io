@@ -20,6 +20,22 @@ interface Bubble {
 
 const AREA_PER_BUBBLE = 28000
 
+// Grayscale fractal noise, tiled, laid over the water for a soft film grain.
+const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
+    <filter id='n'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/>
+      <feColorMatrix type='saturate' values='0'/>
+      <feComponentTransfer>
+        <feFuncR type='linear' slope='2' intercept='-0.5'/>
+        <feFuncG type='linear' slope='2' intercept='-0.5'/>
+        <feFuncB type='linear' slope='2' intercept='-0.5'/>
+      </feComponentTransfer>
+    </filter>
+    <rect width='100%' height='100%' filter='url(#n)'/>
+  </svg>`,
+)}")`
+
 function createBubble(width: number, height: number): Bubble {
   const depth = Math.random() ** 2
   return {
@@ -226,6 +242,17 @@ export function UnderwaterBackground({
         ref={depthRef}
         className="pointer-events-none absolute inset-0 bg-[#0b1220]"
         style={{ opacity: 0 }}
+      />
+
+      {/* Grain: over the water and its depth, under the bubbles */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: GRAIN,
+          backgroundSize: "280px 280px",
+          mixBlendMode: "overlay",
+          opacity: 0.3,
+        }}
       />
 
       {/* Bubbles canvas */}
